@@ -1,5 +1,7 @@
 # Serene Seasons Better Winter
 
+**[English](README.md)** · **[Русский](README.ru.md)**
+
 A Fabric **1.21.1** port of [Serene Seasons Better Winter](https://github.com/Maeiro/Serene-Seasons-Better-Winter) by Maeiro. License: GPL-3.0-only. The original is Forge 1.20.1.
 
 Deciduous leaves disappear in late autumn and winter. Spruce and anything with jungle in the name stay. Snow sitting on a hidden leaf is not drawn. Small blocks hanging under a hidden leaf, such as an apple or a cocoon, are not drawn either. With `pass_through_hidden_blocks` (default true) those hidden leaves and the snow on them have no collision, and they stop blocking light.
