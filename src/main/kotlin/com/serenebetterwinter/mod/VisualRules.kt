@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 
 object VisualRules {
-    private val always = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterMod.MOD_ID, "always_hide_when_attached_to_hidden_leaves"))
-    private val never = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterMod.MOD_ID, "never_hide_when_attached_to_hidden_leaves"))
+    private val always = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterFlags.MOD_ID, "always_hide_when_attached_to_hidden_leaves"))
+    private val never = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterFlags.MOD_ID, "never_hide_when_attached_to_hidden_leaves"))
     private val attachedHints = setOf("apple", "cocoon", "cotton", "silk", "fruit", "pod")
     private val woodyHints = setOf("branch", "trunk", "log", "stem", "wood", "bark", "root", "stump", "twig")
 
@@ -37,7 +37,7 @@ object VisualRules {
 
     private fun leafless(level: BlockGetter): Boolean = when (level) {
         is Level -> SeasonWatch.isLeafless(level)
-        else -> WinterClient.leafless
+        else -> WinterFlags.leafless
     }
 
     private fun attached(level: BlockGetter, pos: BlockPos, state: BlockState): Boolean {

@@ -14,7 +14,7 @@ class WinterMod : ModInitializer {
     }
 
     companion object {
-        const val MOD_ID: String = "serenebetterwinter"
+        const val MOD_ID: String = WinterFlags.MOD_ID
         val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
     }
 }
@@ -24,12 +24,8 @@ class WinterClient : ClientModInitializer {
         WinterConfig.load(FabricLoader.getInstance().configDir)
         ClientTickEvents.END_CLIENT_TICK.register {
             val level = Minecraft.getInstance().level
-            leafless = level != null && SeasonWatch.isLeafless(level)
+            WinterFlags.leafless = level != null && SeasonWatch.isLeafless(level)
         }
     }
 
-    companion object {
-        @JvmField
-        var leafless: Boolean = false
-    }
 }

@@ -46,6 +46,8 @@ jobs:
           gradle-version: "8.14.7"
 
       - run: gradle build --stacktrace
+      - name: Build NeoForge
+        run: gradle -p neoforge build --stacktrace
 
       - name: Publish GitHub release
         env:
@@ -71,6 +73,14 @@ jobs:
             "${{ steps.versions.outputs.glitchcore_maven }}" \
             "${{ steps.versions.outputs.fabric_api_version }}" \
             "${{ steps.versions.outputs.fabric_kotlin_version }}"
+          mkdir -p release-split/minecraft-1.21.1-neoforge
+          printf '%s\n' "serene seasons better winter for minecraft 1.21.1 neoforge" > release-split/minecraft-1.21.1-neoforge/title.txt
+          cat > release-split/minecraft-1.21.1-neoforge/body.md <<EOF
+          Minecraft **1.21.1** / NeoForge. Put the jar in \`mods\`. Kotlin for Forge 5.8 or newer and Serene Seasons NeoForge are required and are not inside this jar.
+
+          Deciduous leaves hide in late autumn and winter. License: GPL-3.0-only. Mod id stays \`serenebetterwinter\`.
+          EOF
+          cp -v "neoforge/build/libs/serenebetterwinter-neoforge-1.21.1-${ver}.jar" release-split/minecraft-1.21.1-neoforge/
           python3 .github/scripts/publish-split-releases.py release-split
 
       - name: Check Modrinth token

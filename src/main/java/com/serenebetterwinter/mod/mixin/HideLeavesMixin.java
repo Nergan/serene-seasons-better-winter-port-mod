@@ -2,7 +2,7 @@ package com.serenebetterwinter.mod.mixin;
 
 import com.serenebetterwinter.mod.LeafRules;
 import com.serenebetterwinter.mod.VisualRules;
-import com.serenebetterwinter.mod.WinterClient;
+import com.serenebetterwinter.mod.WinterFlags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class HideLeavesMixin {
     @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     private void serenebetterwinter$hideLeaves(CallbackInfoReturnable<RenderShape> callback) {
-        if (!WinterClient.leafless) {
+        if (!WinterFlags.leafless) {
             return;
         }
         BlockState state = (BlockState) (Object) this;

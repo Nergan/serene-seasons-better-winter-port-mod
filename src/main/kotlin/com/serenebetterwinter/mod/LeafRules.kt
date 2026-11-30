@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.state.BlockState
 
 object LeafRules {
-    private val deciduous = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterMod.MOD_ID, "deciduous_leaves"))
-    private val conifer = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterMod.MOD_ID, "conifer_leaves"))
+    private val deciduous = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterFlags.MOD_ID, "deciduous_leaves"))
+    private val conifer = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(WinterFlags.MOD_ID, "conifer_leaves"))
     private val coniferHints = setOf("spruce", "pine", "fir", "cypress", "juniper", "cedar", "sequoia", "redwood", "hemlock", "conifer")
     private val hotHints = setOf("jungle")
     private val cache = HashMap<Block, Boolean>()

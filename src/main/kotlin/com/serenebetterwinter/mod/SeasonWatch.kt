@@ -1,6 +1,5 @@
 package com.serenebetterwinter.mod
 
-import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.world.level.Level
 import java.util.Locale
 
@@ -17,7 +16,7 @@ object SeasonWatch {
     fun isLeafless(level: Level?): Boolean = WinterConfig.dropsLeaves(subSeasonId(level))
 
     fun subSeasonId(level: Level?): String? {
-        if (level == null || !FabricLoader.getInstance().isModLoaded("sereneseasons")) return null
+        if (level == null || !sereneSeasonsLoaded()) return null
         if (cachedLevel === level && cachedGameTime == level.gameTime) return cachedId
         val id = read(level)?.toString()?.trim()?.uppercase(Locale.ROOT)
         cachedLevel = level
@@ -41,9 +40,20 @@ object SeasonWatch {
         } catch (error: Throwable) {
             if (!logged) {
                 logged = true
-                WinterMod.LOGGER.warn("Could not read the Serene Seasons sub-season.", error)
+                WinterFlags.LOGGER.warn("Could not read the Serene Seasons sub-season.", error)
             }
             return null
+        }
+    }
+
+    private fun sereneSeasonsLoaded(): Boolean {
+        return try {
+            val loader = Class.forName("net.fabricmc.loader.api.FabricLoader")
+            val instance = loader.getMethod("getInstance").invoke(null)
+            instance.javaClass.getMethod("isModLoaded", String::class.java).invoke(instance, "sereneseasons") as Boolean
+        } catch (_: ClassNotFoundException) {
+            val mods = Class.forName("net.neoforged.fml.ModList").getMethod("get").invoke(null)
+            mods.javaClass.getMethod("isLoaded", String::class.java).invoke(mods, "sereneseasons") as Boolean
         }
     }
 }
