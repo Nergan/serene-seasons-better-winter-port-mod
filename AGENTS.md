@@ -1,4 +1,4 @@
-<!-- Копия. Источник: agent-rules/profiles/nergan/tree/minecraft/mods/ports/serene-seasons-better-winter-port-mod/AGENTS.md. Правь источник, затем запусти `ws sync`. -->
+<!-- Копия. Источник: agent-profile/tree/minecraft/mods/ports/serene-seasons-better-winter-port-mod/AGENTS.md. Правь источник, затем запусти `ws sync`. -->
 # Serene Seasons Better Winter — инструкции для AI-агентов
 
 Порт Fabric и NeoForge 1.21.1 мода Maeiro. Лицензия GPL-3.0-only, её не менять и не закрывать код. Идентификатор `serenebetterwinter` общий. Общие правила — `../../AGENTS.md`.
@@ -23,6 +23,6 @@ Embeddium и LOD Distant Horizons в этот порт не входят: у Emb
 
 ## Craft Anything
 
-См. `agent-rules/profiles/nergan/skills/craft-anything/SKILL.md`.
+См. `agent-profile/skills/craft-anything/SKILL.md`.
 
 Порт Fabric 1.21.1 уже есть. Лицензия GPL-3.0-only: код не закрывать и лицензию не менять. Сезон читается отражением `SeasonHelper.getSeasonState`, без компиляции о jar. Deep выключен, jar оригинала заново не вскрывать. Идентификатор остаётся `serenebetterwinter`.
